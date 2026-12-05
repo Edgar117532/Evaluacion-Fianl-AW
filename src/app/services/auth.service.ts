@@ -21,7 +21,7 @@ export interface AuthResponse {
 })
 export class AuthService {
 
-  private apiUrl = 'http://localhost:3000/api/auth';
+  private apiUrl = 'http://192.168.1.7:3000/api/auth';
 
   constructor(private http: HttpClient) {}
 

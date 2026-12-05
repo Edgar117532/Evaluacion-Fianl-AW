@@ -1,0 +1,52 @@
+
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Archivos generados por Angular e Ionic
+.angular/
+.ionic/
+www/
+dist/
+coverage/
+
+# Archivos temporales
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Android y Gradle
+.gradle/
+**/.gradle/
+build/
+**/build/
+local.properties
+captures/
+
+# Archivos temporales de editores
+.vscode/
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+
+
+# Variables de entorno y credenciales
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Dependencias del backend
+backend/node_modules/
+backend/.env

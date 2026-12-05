@@ -55,8 +55,12 @@ export class RegisterPage {
 
   registrar() {
 
-    if (!this.nombre.trim() || !this.correo.trim() ||
-        !this.password || !this.confirmarPassword) {
+    if (
+      !this.nombre.trim() ||
+      !this.correo.trim() ||
+      !this.password ||
+      !this.confirmarPassword
+    ) {
       alert('Completa todos los campos.');
       return;
     }
@@ -78,10 +82,14 @@ export class RegisterPage {
       correo: this.correo.trim(),
       password: this.password
     }).subscribe({
+
       next: (respuesta) => {
         this.cargando = false;
 
-        alert(respuesta.mensaje || 'Usuario registrado correctamente.');
+        alert(
+          respuesta.mensaje ||
+          'Usuario registrado correctamente.'
+        );
 
         this.router.navigate(['/login']);
       },
@@ -89,14 +97,22 @@ export class RegisterPage {
       error: (error) => {
         this.cargando = false;
 
-        console.error('Error en el registro:', error);
+        console.error('ERROR COMPLETO DEL REGISTRO:', error);
+        console.error('STATUS:', error.status);
+        console.error('MENSAJE:', error.message);
+        console.error('RESPUESTA:', error.error);
 
-        const mensaje = error.error?.mensaje ||
-          error.error?.error ||
+        const mensaje =
+          error.error?.mensaje ||
           'No se pudo completar el registro. Verifica la conexión con el servidor.';
 
-        alert(mensaje);
+        alert(
+          mensaje +
+          '\n\nError HTTP: ' + error.status +
+          '\nDetalle: ' + error.message
+        );
       }
+
     });
   }
 }

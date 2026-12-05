@@ -1,13 +1,20 @@
 
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { Preferences } from '@capacitor/preferences';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 
 import {
-  IonHeader, IonToolbar, IonTitle, IonContent,
-  IonCard, IonCardContent, IonAvatar, IonButton, IonText
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonContent,
+  IonCard,
+  IonCardContent,
+  IonAvatar,
+  IonButton,
+  IonText
 } from '@ionic/angular';
 
 interface Usuario {
@@ -23,8 +30,15 @@ interface Usuario {
   styleUrls: ['./profile.page.scss'],
   imports: [
     CommonModule,
-    IonHeader, IonToolbar, IonTitle, IonContent,
-    IonCard, IonCardContent, IonAvatar, IonButton, IonText
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonCard,
+    IonCardContent,
+    IonAvatar,
+    IonButton,
+    IonText
   ],
 })
 export class ProfilePage {
@@ -34,7 +48,10 @@ export class ProfilePage {
   cargando = true;
   errorCarga = '';
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   async ionViewWillEnter() {
     await this.cargarUsuario();
@@ -43,11 +60,12 @@ export class ProfilePage {
   async cargarUsuario() {
     this.cargando = true;
     this.errorCarga = '';
+    this.cdr.detectChanges();
 
     try {
       const resultado = await Preferences.get({ key: 'usuario' });
 
-      console.log('Usuario recuperado de Preferences:', resultado.value);
+      console.log('Usuario recuperado:', resultado.value);
 
       if (resultado.value) {
         this.usuario = JSON.parse(resultado.value);
@@ -55,14 +73,19 @@ export class ProfilePage {
       } else {
         this.usuario = null;
         this.errorCarga = 'No se encontraron los datos de la sesión.';
-        await this.router.navigate(['/login'], { replaceUrl: true });
+
+        await this.router.navigate(['/login'], {
+          replaceUrl: true
+        });
       }
 
     } catch (error) {
       console.error('Error recuperando usuario:', error);
       this.errorCarga = 'No se pudieron recuperar los datos del perfil.';
+
     } finally {
       this.cargando = false;
+      this.cdr.detectChanges();
     }
   }
 
@@ -77,6 +100,7 @@ export class ProfilePage {
 
       if (foto.webPath) {
         this.fotoPreview = foto.webPath;
+        this.cdr.detectChanges();
       }
 
     } catch (error) {
@@ -90,6 +114,7 @@ export class ProfilePage {
     await Preferences.remove({ key: 'usuario' });
 
     this.usuario = null;
+    this.cdr.detectChanges();
 
     await this.router.navigate(['/login'], {
       replaceUrl: true
