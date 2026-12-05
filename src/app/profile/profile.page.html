@@ -1,0 +1,53 @@
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mi perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div *ngIf="cargando">
+    <p>Cargando perfil...</p>
+  </div>
+
+  <ion-card *ngIf="!cargando && usuario">
+    <ion-card-content>
+
+      <div class="perfil">
+
+        <ion-avatar class="foto-perfil">
+          <img
+            [src]="fotoPreview || usuario.foto_perfil_url || 'https://ionicframework.com/docs/img/demos/avatar.svg'"
+            alt="Foto de perfil"
+          />
+        </ion-avatar>
+
+        <h2>{{ usuario.nombre }}</h2>
+
+        <ion-text color="medium">
+          <p>{{ usuario.correo }}</p>
+        </ion-text>
+
+        <ion-button expand="block" (click)="seleccionarFoto()">
+          Cambiar fotografía
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          color="danger"
+          (click)="cerrarSesion()">
+          Cerrar sesión
+        </ion-button>
+
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+  <p *ngIf="!cargando && errorCarga">
+    {{ errorCarga }}
+  </p>
+
+</ion-content>
+

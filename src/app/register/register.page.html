@@ -1,0 +1,68 @@
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>GastoSnap - Registro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor">
+    <h1>Crear cuenta</h1>
+    <p>Regístrate para comenzar a controlar tus gastos.</p>
+
+    <ion-card>
+      <ion-card-content>
+
+        <ion-item>
+          <ion-input
+            label="Nombre completo"
+            labelPlacement="floating"
+            type="text"
+            [(ngModel)]="nombre"
+            placeholder="Ingresa tu nombre">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            label="Correo electrónico"
+            labelPlacement="floating"
+            type="email"
+            [(ngModel)]="correo"
+            placeholder="ejemplo@correo.com">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            label="Contraseña"
+            labelPlacement="floating"
+            type="password"
+            [(ngModel)]="password">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            label="Confirmar contraseña"
+            labelPlacement="floating"
+            type="password"
+            [(ngModel)]="confirmarPassword">
+          </ion-input>
+        </ion-item>
+
+        <ion-button expand="block" (click)="registrar()" [disabled]="cargando">
+          {{ cargando ? 'Registrando...' : 'Crear cuenta' }}
+        </ion-button>
+
+        <ion-text color="medium">
+          <p class="texto-login">
+            ¿Ya tienes una cuenta?
+            <a routerLink="/login">Inicia sesión</a>
+          </p>
+        </ion-text>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
